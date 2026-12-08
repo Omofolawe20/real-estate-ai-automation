@@ -41,6 +41,6 @@ To try Gemini insight generation, add your own `GEMINI_API_KEY` to `.env`. The s
 
 Rules decide priority and assignment so the result is consistent and explainable. Optional AI provides a handoff summary; it does not set pricing, promise availability, make eligibility decisions, or contact leads. Agents review the output before taking action.
 
-## Hosting notes
+## Netlify deployment
 
-This is a Node server with a local SQLite database. Before publishing on Netlify, move persistence to a hosted database and adapt the API to Netlify Functions. Use environment variables for any provider key and do not add live customer data to the demo.
+The site publishes from `public/`; `/api/*` routes run as Netlify Functions and keep demo workflow state in Netlify Blobs. Submitted names, email addresses, and phone numbers are discarded before any lead is stored. The hosted demo uses its rules-based insight mode; no Gemini key is required. This is a public portfolio demo, not a secured CRM. Do not submit real contact details or connect it to real customer records.
